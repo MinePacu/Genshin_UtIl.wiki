@@ -6,6 +6,7 @@
     <li><a href="https://github.com/MinePacu/Genshin_UtIl/wiki/%EC%84%A4%EC%A0%95">설정</a></li>
   </ul>
 <h2>프로그램에 사용된 원리</h2>
+<h3>알고리즘</h3>
   <ul>
     <li><a href="https://github.com/MinePacu/Genshin_UtIl/wiki/%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4-%EB%AA%A9%EB%A1%9D-%EB%A1%9C%EB%93%9C%ED%95%98%EA%B8%B0">디스플레이 목록 로드하기</a></li>
   </ul>
