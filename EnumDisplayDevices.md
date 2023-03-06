@@ -30,8 +30,8 @@ extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE
       <td>lpDevice 또는 iDevNum에서 지정한 디스플레이 정보를 저장할 객체입니다.<br/>객체의 포인터가 필요하므로 ref 키워드가 필요합니다.
     </tr>
     <tr>
-      <td>dwFlags</td>
-      <td>int (정수)</td>
+      <td align="center">dwFlags</td>
+      <td align="center">int (정수)</td>
       <td>이 플래그를 EDD_GET_DEVICE_INTERFACE_NAME(0x00000001)로 설정하면 모니터 별로 윈도우에 등록된 GUID_DEVINTERFACE_MONITOR 디바이스 인터페이스 문자열을 검색합니다.<br/>이는 lpDisplayDevice에서 반환된 DISPLAY_DEVICE 구조체의 DeviceID 멤버에 비치됩니다.<br/>이 인터페이스 문자열은 SetupAPI 함수와 함께 사용할 수 있으며, GDI 모니터 디바이스와 SetupAPI 모니터 간의 링크 역할을 합니다.</td>
     </tr>
   </tbody>
@@ -40,3 +40,35 @@ extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE
 ## 반환
 함수가 디스플레이를 정상적으로 로드하였으면 true, 아니면 false를 반환합니다.<br/>
 iDevNum이 디스플레이 갯수와 같거나 많으면 false를 반환합니다.
+
+## 사용법
+### 모든 디스플레이 어댑터 로드하기
+iDevNum이 0으로 설정된 상태에서 시작하여 함수가 false를 반환할 때까지 iDevNum를 증가시키는 루프에서 이 함수를 호출합니다.<br/>
+컴퓨터의 모든 디스플레이 디바이스를 로드하려면 DISPLAY_DEVICE 구조체를 가진 객체에 DISPLAY_DEVICE_ATTACHED_TO_DESKTOP 플래그가 있는 장치만 사용합니다.
+```c#
+DISPLAY_DEVICE Display = new();
+for (int index = 0; EnumDisplayDevices(null, index, ref Display, 0); index++)
+{
+    if (Display.HasFlag(DISPLAY_DEVICE_ATTACHED_TO_DESKTOP))
+    {
+        //기타 코드..
+    }
+}
+```
+
+### 모니터 로드하기
+먼저 lpDevice가 null인 EnumDisplayDevice를 호출하고, 이 함수에서 반환된 DISPLAY_DEVICE 객체의 Deivice_string를 lpDevice로 하는 EnumDisplayDeivce 함수를 호출합니다. 
+```c#
+DISPLAY_DEVICE Display = new();
+Devmode dev = new();
+for (int index = 0; EnumDisplayDevices(null, index, ref Display, 0); index++)
+{
+    if (Display.HasFlag(DISPLAY_DEVICE_ATTACHED_TO_DESKTOP))
+    {
+        if (EnumDisplayDevice(Display.Device, -1, ref dev, 0))
+        {
+            // 기타 코드...
+        } 
+    }
+}
+```
