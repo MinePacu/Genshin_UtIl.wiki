@@ -3,7 +3,6 @@
 [DllImport("user32.dll")]
 extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE lpDisplayDevice, uint dwFlags);
 ```
-<br/>
 
 ## 매개 변수
 <table align="center">
@@ -37,3 +36,7 @@ extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE
     </tr>
   </tbody>
 </table>
+
+## 반환
+함수가 디스플레이를 정상적으로 로드하였으면 true, 아니면 false를 반환합니다.<br/>
+iDevNum이 디스플레이 갯수와 같거나 많으면 false를 반환합니다.
